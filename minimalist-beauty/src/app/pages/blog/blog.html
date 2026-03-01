@@ -1,0 +1,68 @@
+<!-- Header -->
+<div class="bg-[#f7f5f2] py-14 border-b border-gray-100">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <p class="text-xs uppercase tracking-[0.25em] text-gray-400 font-medium mb-3">Knowledge Base</p>
+    <h1 class="text-4xl lg:text-5xl font-light tracking-tight">The <span class="font-semibold">Minimalist</span> Blog</h1>
+    <p class="mt-3 text-sm text-gray-500 max-w-md">Science-backed skincare education. No fluff, just facts.</p>
+  </div>
+</div>
+
+<section class="py-12 bg-white">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+
+    <!-- Featured article -->
+    <div class="grid lg:grid-cols-2 gap-0 border border-gray-100 mb-12">
+      <div class="bg-black flex items-center justify-center p-16 min-h-[300px]">
+        <div class="text-center text-white">
+          <span class="text-xs uppercase tracking-[0.25em] text-white/40 font-medium">Featured</span>
+          <div class="mt-4 text-4xl">✦</div>
+        </div>
+      </div>
+      <div class="p-10 flex flex-col justify-center">
+        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-medium">{{ featured.category }}</span>
+        <h2 class="mt-3 text-xl font-semibold text-black leading-snug">{{ featured.title }}</h2>
+        <p class="mt-3 text-sm text-gray-500 leading-relaxed">{{ featured.excerpt }}</p>
+        <div class="mt-4 flex items-center gap-4 text-[11px] text-gray-400">
+          <span>{{ featured.date }}</span>
+          <span>·</span>
+          <span>{{ featured.readTime }}</span>
+        </div>
+        <a href="#" class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-black border-b border-black pb-0.5 w-fit hover:opacity-60 transition-opacity">
+          Read Article
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Category filter -->
+    <div class="flex gap-2 flex-wrap mb-10">
+      <button *ngFor="let cat of categories"
+        (click)="activeCategory = cat"
+        [class]="cat === activeCategory
+          ? 'bg-black text-white px-5 py-2 text-xs uppercase tracking-widest font-medium'
+          : 'border border-gray-200 text-black px-5 py-2 text-xs uppercase tracking-widest font-medium hover:bg-black hover:text-white transition-colors'">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Post grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let post of posts" class="group cursor-pointer">
+        <div [style.background]="post.bgColor" class="aspect-[4/3] flex items-center justify-center mb-4">
+          <span class="text-3xl opacity-30">✦</span>
+        </div>
+        <div class="space-y-2">
+          <span class="text-[10px] uppercase tracking-widest text-gray-400 font-medium">{{ post.category }}</span>
+          <h3 class="text-sm font-semibold text-black leading-snug group-hover:underline underline-offset-2">{{ post.title }}</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">{{ post.excerpt }}</p>
+          <div class="flex items-center gap-3 pt-1 text-[10px] text-gray-400">
+            <span>{{ post.date }}</span>
+            <span>·</span>
+            <span>{{ post.readTime }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

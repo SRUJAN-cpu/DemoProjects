@@ -1,0 +1,10 @@
+<div class="bg-black text-white py-4 overflow-hidden">
+  <div class="marquee-track flex gap-16 whitespace-nowrap">
+    <ng-container *ngFor="let _ of [1,2,3]">
+      <span *ngFor="let item of items" class="inline-flex items-center gap-4 text-xs tracking-widest uppercase font-medium shrink-0">
+        <span class="w-1 h-1 rounded-full bg-white/60 inline-block"></span>
+        {{ item }}
+      </span>
+    </ng-container>
+  </div>
+</div>
