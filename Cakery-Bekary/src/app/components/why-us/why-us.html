@@ -1,0 +1,38 @@
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <div class="inline-flex items-center gap-2 bg-caramel/20 text-choco px-4 py-2 rounded-full text-sm font-bold mb-4">
+        💕 Why Families Love Us
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl text-choco mb-4">
+        The <span class="text-caramel">Cakery</span> Promise
+      </h2>
+      <p class="text-choco/60 text-lg font-medium max-w-xl mx-auto">
+        We don't just bake — we create memories one slice at a time! 🎉
+      </p>
+    </div>
+
+    <!-- Reasons grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <div *ngFor="let r of reasons"
+        class="group {{ r.color }} border-2 rounded-4xl p-6 hover:scale-105 hover:shadow-cake transition-all duration-300">
+        <div class="text-4xl mb-4">{{ r.emoji }}</div>
+        <h3 class="font-bold text-choco text-lg mb-2">{{ r.title }}</h3>
+        <p class="text-choco/60 text-sm font-medium leading-relaxed">{{ r.desc }}</p>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="bg-gradient-to-r from-choco to-choco-dark rounded-4xl p-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div *ngFor="let s of stats" class="text-white">
+          <div class="text-3xl mb-1">{{ s.emoji }}</div>
+          <div class="font-display text-3xl text-caramel">{{ s.value }}</div>
+          <div class="text-sm font-bold text-white/70 mt-1">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

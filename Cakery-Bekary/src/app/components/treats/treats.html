@@ -1,0 +1,74 @@
+<section class="py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 bg-pink-100 text-pink px-4 py-2 rounded-full text-sm font-bold mb-4">
+        🍰 Fresh Every Day
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl text-choco mb-4">
+        Our Sweet <span class="text-pink">Treats</span>
+      </h2>
+      <p class="text-choco/60 text-lg font-medium max-w-xl mx-auto">
+        Every item baked fresh every morning. No preservatives, just pure deliciousness! 😍
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10">
+      <button *ngFor="let tab of tabs" (click)="activeTab = tab"
+        [class]="tab === activeTab
+          ? 'bg-pink text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-cake scale-105'
+          : 'bg-white text-choco px-5 py-2.5 rounded-full text-sm font-bold border-2 border-transparent hover:border-pink-200 hover:text-pink transition-all shadow-soft'">
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div *ngFor="let treat of filtered"
+        class="group bg-white rounded-4xl overflow-hidden shadow-soft hover:shadow-cake hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+
+        <!-- Image area -->
+        <div class="relative bg-gradient-to-br {{ treat.bg }} aspect-square flex items-center justify-center overflow-hidden">
+          <span class="text-6xl sm:text-8xl group-hover:scale-125 transition-transform duration-300 select-none drop-shadow-lg">
+            {{ treat.emoji }}
+          </span>
+          <!-- Badge -->
+          <span *ngIf="treat.badge"
+            class="{{ treat.badgeColor }} {{ treat.badgeTextColor }} text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full absolute top-3 left-3 shadow-sm">
+            {{ treat.badge }}
+          </span>
+          <!-- Hover overlay -->
+          <div class="absolute inset-0 bg-pink/0 group-hover:bg-pink/10 transition-colors flex items-end justify-center pb-4">
+            <button class="bg-white text-pink font-bold text-xs px-5 py-2 rounded-full opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all shadow-cake">
+              Add to Cart 🛒
+            </button>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="p-4">
+          <h3 class="font-bold text-choco text-sm sm:text-base leading-tight">{{ treat.name }}</h3>
+          <p class="text-choco/50 text-xs sm:text-sm mt-0.5 font-medium">{{ treat.subtitle }}</p>
+          <div class="flex items-center justify-between mt-3">
+            <span class="font-display text-lg text-pink">₹{{ treat.price }}</span>
+            <div class="flex items-center gap-1">
+              <span class="text-lemon text-xs">★</span>
+              <span class="text-xs font-bold text-choco">{{ treat.rating }}.0</span>
+              <span class="text-xs text-choco/40">({{ treat.reviews }})</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View all CTA -->
+    <div class="text-center mt-12">
+      <a routerLink="/menu"
+        class="inline-flex items-center gap-2 bg-choco text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-choco-dark hover:scale-105 transition-all shadow-warm">
+        View Full Menu 🎂
+      </a>
+    </div>
+  </div>
+</section>

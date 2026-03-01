@@ -1,0 +1,78 @@
+<!-- Hero -->
+<div class="bg-gradient-to-br from-caramel/20 to-pink-50 py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="text-6xl mb-6 animate-float">👨‍🍳</div>
+    <h1 class="font-display text-5xl sm:text-6xl text-choco mb-4">Our Sweet Story</h1>
+    <p class="text-choco/60 text-xl font-medium leading-relaxed max-w-2xl mx-auto">
+      A family bakery built on butter, flour, love — and a whole lot of sugar! 💕
+    </p>
+  </div>
+</div>
+
+<!-- Story -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-pink-100 text-pink px-4 py-2 rounded-full text-sm font-bold mb-6">🎂 Est. 2008</div>
+        <h2 class="font-display text-4xl text-choco mb-6">From a Home Kitchen<br/>to <span class="text-pink">Your Heart</span></h2>
+        <div class="space-y-4 text-choco/70 font-medium leading-relaxed">
+          <p>It started with Aunty Meera and a beloved recipe book that had been passed down through three generations. What began as gifts for neighbours quickly became a neighbourhood obsession.</p>
+          <p>Today, we are still a family business — same recipes, same love, same commitment to never ever compromising on quality. We use real butter (always), farm-fresh eggs, and seasonal fruits sourced locally.</p>
+          <p>Whether you're 4 years old picking your first birthday cake or 84 years old treating yourself to Sunday cookies — you'll always find something to love at Cakery Bekary! 🎉</p>
+        </div>
+        <a routerLink="/menu" class="inline-flex items-center gap-2 mt-8 bg-pink text-white px-8 py-4 rounded-full font-bold hover:bg-pink-600 hover:scale-105 transition-all shadow-cake">
+          See Our Menu 🍰
+        </a>
+      </div>
+      <!-- Collage -->
+      <div class="grid grid-cols-2 gap-4">
+        <div *ngFor="let box of [
+          { emoji:'🎂', bg:'bg-pink-100', label:'Custom Cakes' },
+          { emoji:'🧁', bg:'bg-caramel/30', label:'Cupcakes' },
+          { emoji:'🍪', bg:'bg-lemon/30', label:'Cookies' },
+          { emoji:'🥐', bg:'bg-mint/20', label:'Pastries' }]"
+          class="{{box.bg}} rounded-4xl aspect-square flex flex-col items-center justify-center gap-2 hover:scale-105 transition-transform">
+          <span class="text-5xl">{{ box.emoji }}</span>
+          <span class="font-bold text-choco text-sm">{{ box.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="py-16 bg-cream">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display text-4xl text-choco text-center mb-12">Our Journey 🗺️</h2>
+    <div class="relative">
+      <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-pink-200"></div>
+      <div *ngFor="let t of timeline" class="relative flex gap-6 mb-8">
+        <div class="w-16 h-16 bg-pink text-white rounded-2xl flex items-center justify-center font-display text-sm flex-shrink-0 shadow-cake z-10">
+          {{ t.year }}
+        </div>
+        <div class="bg-white rounded-3xl p-5 flex-1 shadow-soft">
+          <h3 class="font-bold text-choco text-base mb-1">{{ t.title }}</h3>
+          <p class="text-choco/60 text-sm font-medium">{{ t.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-display text-4xl text-choco text-center mb-12">Meet the <span class="text-pink">Family</span> 👨‍👩‍👧‍👦</h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let m of team" class="bg-cream rounded-4xl p-6 text-center hover:shadow-cake hover:-translate-y-1 transition-all">
+        <div class="text-5xl mb-3">{{ m.emoji }}</div>
+        <h3 class="font-bold text-choco text-base">{{ m.name }}</h3>
+        <p class="text-choco/50 text-sm font-medium mt-0.5">{{ m.role }}</p>
+        <div class="mt-3 bg-white rounded-2xl px-3 py-1.5 text-xs font-bold text-pink">
+          Fav: {{ m.fav }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

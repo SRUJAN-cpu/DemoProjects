@@ -1,0 +1,133 @@
+<section class="relative bg-gradient-to-br from-cream via-pink-50 to-caramel/20 overflow-hidden min-h-[90vh] flex items-center">
+
+  <!-- Decorative blobs -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-pink-100 rounded-full -translate-y-1/2 translate-x-1/3 opacity-60"></div>
+  <div class="absolute bottom-0 left-0 w-72 h-72 bg-caramel/20 rounded-full translate-y-1/2 -translate-x-1/4 opacity-80"></div>
+  <div class="absolute top-1/2 left-1/2 w-48 h-48 bg-lemon/20 rounded-full -translate-x-1/2 -translate-y-1/2 opacity-40"></div>
+
+  <!-- Floating emojis decoration -->
+  <span class="absolute top-20 left-8 text-4xl animate-float opacity-70 select-none">🧁</span>
+  <span class="absolute top-32 right-12 text-3xl animate-float-delay opacity-70 select-none">🍰</span>
+  <span class="absolute bottom-24 left-16 text-3xl animate-bounce-slow opacity-60 select-none">🍩</span>
+  <span class="absolute bottom-32 right-8 text-4xl animate-float opacity-70 select-none">🎂</span>
+  <span class="absolute top-1/2 right-24 text-2xl animate-wiggle opacity-60 select-none hidden lg:block">🎀</span>
+  <span class="absolute top-16 left-1/3 text-2xl animate-spin-slow opacity-40 select-none hidden lg:block">⭐</span>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left content -->
+      <div class="relative z-10">
+        <!-- Pill badge -->
+        <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-soft mb-6">
+          <span class="w-2 h-2 bg-mint rounded-full animate-pulse"></span>
+          <span class="text-sm font-bold text-choco">Baking since 2008 🎉</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-tight text-choco mb-4">
+          Baked with
+          <span class="relative">
+            <span class="text-pink">Love</span>
+            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none">
+              <path d="M2 8 Q100 2 198 8" stroke="#FF2D87" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <br/>
+          for
+          <span class="text-caramel">Everyone!</span>
+        </h1>
+
+        <p class="text-lg text-choco/70 leading-relaxed mb-8 max-w-lg font-medium">
+          From birthday cakes that make kids squeal 🎂 to elegant pastries that delight grandma —
+          every bite is crafted fresh, daily, with the finest ingredients and a whole lot of heart! 💕
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap gap-4 mb-10">
+          <a routerLink="/menu"
+            class="flex items-center gap-2 bg-pink text-white px-8 py-4 rounded-full text-lg font-bold shadow-cake hover:bg-pink-600 hover:scale-105 transition-all">
+            Explore Menu 🍰
+          </a>
+          <a routerLink="/order"
+            class="flex items-center gap-2 bg-white text-choco border-2 border-choco/20 px-8 py-4 rounded-full text-lg font-bold hover:border-pink hover:text-pink hover:scale-105 transition-all shadow-soft">
+            Order Custom 🎀
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="flex flex-wrap gap-3">
+          <span *ngFor="let badge of badges"
+            class="bg-white/80 text-choco text-xs font-bold px-3 py-1.5 rounded-full shadow-soft">
+            {{ badge }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Big cake illustration -->
+      <div class="relative flex items-center justify-center">
+        <!-- Cake card -->
+        <div class="relative z-10 bg-white rounded-5xl p-8 shadow-warm w-full max-w-sm mx-auto">
+          <!-- Rotating ring -->
+          <div class="absolute inset-0 rounded-5xl border-4 border-dashed border-pink-100 animate-spin-slow"></div>
+
+          <!-- Cake art -->
+          <div class="flex flex-col items-center gap-2">
+            <!-- Candles -->
+            <div class="flex gap-3">
+              <div *ngFor="let c of [1,2,3]" class="flex flex-col items-center gap-1">
+                <div class="w-2 h-1 bg-lemon rounded-full animate-pulse"></div>
+                <div class="w-2.5 h-8 rounded-full"
+                  [style.background]="c===1?'#FF6B9D':c===2?'#FFD93D':'#3ECFBF'"></div>
+              </div>
+            </div>
+            <!-- Cake layers -->
+            <div class="w-52 flex flex-col items-center">
+              <!-- Top tier -->
+              <div class="w-32 h-14 bg-gradient-to-b from-pink-100 to-pink-200 rounded-3xl relative overflow-hidden">
+                <div class="absolute inset-x-0 top-0 h-3 bg-white/60 rounded-t-3xl"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-2xl">🌸</div>
+              </div>
+              <!-- Frosting drip -->
+              <div class="flex gap-1 -mt-1">
+                <div *ngFor="let d of [1,2,3,4,5]" class="w-4 h-3 bg-pink-200 rounded-b-full"></div>
+              </div>
+              <!-- Bottom tier -->
+              <div class="w-52 h-20 bg-gradient-to-b from-caramel/40 to-caramel/60 rounded-3xl relative overflow-hidden -mt-1">
+                <div class="absolute inset-x-0 top-0 h-4 bg-white/50 rounded-t-3xl"></div>
+                <div class="absolute inset-0 flex items-center justify-center gap-4 text-2xl">
+                  <span>🌷</span><span>💝</span><span>🌷</span>
+                </div>
+              </div>
+              <!-- Plate -->
+              <div class="w-60 h-4 bg-cream-dark rounded-full mt-1 shadow-sm"></div>
+            </div>
+          </div>
+
+          <!-- Price tag -->
+          <div class="absolute -top-4 -right-4 bg-lemon text-choco font-display text-sm px-4 py-2 rounded-full shadow-soft rotate-12">
+            From ₹450!
+          </div>
+
+          <!-- Rating -->
+          <div class="flex items-center justify-center gap-2 mt-4">
+            <span class="text-lemon text-lg">★★★★★</span>
+            <span class="text-sm font-bold text-choco">4.9 (2,400+ reviews)</span>
+          </div>
+        </div>
+
+        <!-- Floating mini cards -->
+        <div class="absolute -left-4 top-8 bg-white rounded-3xl px-4 py-3 shadow-soft text-center animate-float hidden sm:block">
+          <div class="text-2xl mb-1">🧁</div>
+          <div class="text-xs font-bold text-choco">Cupcakes</div>
+          <div class="text-xs text-pink font-bold">₹120</div>
+        </div>
+        <div class="absolute -right-4 bottom-8 bg-white rounded-3xl px-4 py-3 shadow-soft text-center animate-float-delay hidden sm:block">
+          <div class="text-2xl mb-1">🍪</div>
+          <div class="text-xs font-bold text-choco">Cookies</div>
+          <div class="text-xs text-pink font-bold">₹80</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

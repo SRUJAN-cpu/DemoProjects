@@ -1,0 +1,79 @@
+<!-- Header -->
+<div class="bg-gradient-to-br from-mint/20 to-cream py-14">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <div class="text-5xl mb-4">💌</div>
+    <h1 class="font-display text-5xl sm:text-6xl text-choco mb-3">Say Hello!</h1>
+    <p class="text-choco/60 text-lg font-medium">We love hearing from our sweet community 🍰</p>
+  </div>
+</div>
+
+<section class="py-12 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12">
+
+      <!-- Info cards -->
+      <div class="space-y-4">
+        <div *ngFor="let info of info"
+          class="flex items-start gap-4 bg-white rounded-3xl p-5 shadow-soft hover:shadow-cake transition-shadow">
+          <div class="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+            {{ info.emoji }}
+          </div>
+          <div>
+            <p class="font-bold text-choco text-sm">{{ info.label }}</p>
+            <p class="text-choco/60 font-medium text-sm mt-0.5">{{ info.value }}</p>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="bg-mint/20 rounded-4xl aspect-video flex items-center justify-center border-2 border-dashed border-mint/40">
+          <div class="text-center">
+            <div class="text-5xl mb-2">🗺️</div>
+            <p class="font-bold text-choco text-sm">42, Baker Street</p>
+            <p class="text-choco/50 text-xs">MG Road, Bengaluru</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="bg-white rounded-4xl p-8 shadow-warm">
+        <h2 class="font-display text-2xl text-choco mb-6">Send us a Message 💬</h2>
+
+        <div *ngIf="!sent">
+          <form (submit)="submit($event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-choco mb-1.5">Your Name 😊</label>
+              <input type="text" [(ngModel)]="form.name" name="name" required placeholder="Your name"
+                class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-choco mb-1.5">Email 📧</label>
+              <input type="email" [(ngModel)]="form.email" name="email" required placeholder="your@email.com"
+                class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-choco mb-1.5">Subject 📝</label>
+              <input type="text" [(ngModel)]="form.subject" name="subject" placeholder="How can we help?"
+                class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-choco mb-1.5">Message 💬</label>
+              <textarea [(ngModel)]="form.message" name="message" rows="4" required
+                placeholder="Tell us what's on your mind..."
+                class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-pink text-white font-bold py-4 rounded-2xl text-base hover:bg-pink-600 hover:scale-105 transition-all shadow-cake">
+              Send Message 💌
+            </button>
+          </form>
+        </div>
+
+        <div *ngIf="sent" class="text-center py-10">
+          <div class="text-6xl mb-4 animate-bounce-slow">🎉</div>
+          <h3 class="font-display text-2xl text-choco mb-2">Message Sent!</h3>
+          <p class="text-choco/60 font-medium">We'll get back to you within 24 hours 💕</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
