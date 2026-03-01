@@ -1,0 +1,516 @@
+<!-- ══════════════════════════════════════════════════════════════
+     SOMA HOME PAGE — All Sections
+     ══════════════════════════════════════════════════════════════ -->
+
+<!-- ①  HERO ────────────────────────────────────────────────── -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background slideshow -->
+  @for (img of heroImages; track $index) {
+    <div
+      class="absolute inset-0 bg-center bg-cover transition-opacity duration-1500 ease-in-out"
+      [style.backgroundImage]="'url(' + img + ')'"
+      [class.opacity-100]="currentHeroIndex() === $index"
+      [class.opacity-0]="currentHeroIndex() !== $index"
+    ></div>
+  }
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-soma-espresso/70 via-soma-wine/30 to-soma-espresso/90"></div>
+
+  <!-- Hero content -->
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <p class="font-cormorant italic text-soma-gold text-lg md:text-2xl tracking-[0.3em] mb-6 animate-fade-in"
+       style="animation-delay:0.3s">
+      Mangalore's beloved bookstore cafe
+    </p>
+    <h1 class="font-playfair text-6xl md:text-8xl lg:text-9xl font-bold text-soma-cream
+               leading-none tracking-tight animate-fade-in-up"
+        style="animation-delay:0.5s">
+      SOMA
+    </h1>
+    <div class="flex items-center justify-center gap-4 my-6 animate-fade-in" style="animation-delay:0.8s">
+      <div class="h-px w-12 bg-soma-gold"></div>
+      <p class="font-cormorant text-xl md:text-3xl text-soma-gold italic tracking-wider">
+        Plates · Pages · People
+      </p>
+      <div class="h-px w-12 bg-soma-gold"></div>
+    </div>
+    <p class="font-raleway text-soma-cream/75 text-sm md:text-base tracking-[0.2em] uppercase mb-10 animate-fade-in"
+       style="animation-delay:1s">
+      Tuesday – Sunday &nbsp;|&nbsp; 11 AM – 10 PM &nbsp;|&nbsp; Mangaluru
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay:1.2s">
+      <a routerLink="/reservation" class="soma-btn-primary">Reserve a Table</a>
+      <a routerLink="/menu" class="soma-btn-outline">Explore Menu</a>
+    </div>
+  </div>
+
+  <!-- Slide indicators -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+    @for (img of heroImages; track $index) {
+      <button
+        (click)="currentHeroIndex.set($index)"
+        [class]="currentHeroIndex() === $index
+          ? 'w-8 h-1 bg-soma-gold transition-all duration-300'
+          : 'w-2 h-1 bg-soma-cream/40 hover:bg-soma-cream/70 transition-all duration-300'"
+        [attr.aria-label]="'Go to slide ' + ($index + 1)"
+      ></button>
+    }
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-10 right-8 hidden md:flex flex-col items-center gap-3 text-soma-cream/40 z-10">
+    <p class="font-raleway text-[9px] tracking-[0.4em] uppercase rotate-90 origin-center translate-x-6">Scroll</p>
+    <div class="w-px h-12 bg-gradient-to-b from-soma-gold/60 to-transparent animate-float"></div>
+  </div>
+</section>
+
+
+<!-- ②  ANNOUNCEMENT TICKER ──────────────────────────────────── -->
+<div class="bg-soma-gold py-3 overflow-hidden">
+  <div class="flex gap-16 whitespace-nowrap animate-[marquee_25s_linear_infinite]
+              text-soma-espresso font-raleway text-xs tracking-[0.2em] uppercase font-semibold">
+    @for (item of [
+      '☕ Complimentary Coffee with every book purchase on Tuesdays',
+      '🎤 Open Mic Night — 15 March · 7 PM',
+      '🍳 Weekend Brunch for Two at ₹999 · Sat & Sun 11 AM–2 PM',
+      '📚 Author Meet & Greet — 22 March · 6 PM',
+      '✨ Happy Hours — 4 PM to 6 PM Daily · 20% Off All Beverages'
+    ]; track item) {
+      <span>{{ item }}</span>
+      <span class="text-soma-wine mx-2">✦</span>
+    }
+  </div>
+</div>
+
+
+<!-- ③  ABOUT ───────────────────────────────────────────────── -->
+<section class="py-24 lg:py-32 bg-soma-cream overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-center">
+    <!-- Image collage -->
+    <div class="relative h-[520px] reveal">
+      <img
+        src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=85&auto=format&fit=crop"
+        alt="Soma interior ambience"
+        class="absolute top-0 left-0 w-2/3 h-3/4 object-cover shadow-soma-lg"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80&auto=format&fit=crop"
+        alt="Curated bookshelf"
+        class="absolute bottom-0 right-0 w-1/2 h-1/2 object-cover shadow-soma-lg border-4 border-soma-cream"
+      />
+      <!-- Gold accent badge -->
+      <div class="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2
+                  w-24 h-24 bg-soma-gold flex flex-col items-center justify-center
+                  text-soma-espresso text-center shadow-gold z-10">
+        <p class="font-playfair font-bold text-lg leading-none">Est.</p>
+        <p class="font-playfair font-bold text-2xl leading-none">2021</p>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="reveal" style="transition-delay:0.2s">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-heading mb-6">
+        Where Stories<br>
+        <span class="italic text-soma-wine">meet Flavours</span>
+      </h2>
+      <div class="divider-gold mx-0"></div>
+      <p class="font-raleway text-soma-espresso/70 leading-8 mt-6 mb-5">
+        Born from a simple belief — that a great book and a great meal are both forms of nourishment —
+        Soma opened its doors in the coastal city of Mangalore as a refuge for curious minds and hungry souls.
+      </p>
+      <p class="font-raleway text-soma-espresso/70 leading-8 mb-8">
+        Our name, <em class="font-cormorant text-soma-wine text-lg not-italic">"Soma"</em>, draws from both the
+        Sanskrit word for the nectar of life and the Greek word for body — a place where mind and body are
+        equally fed. Settle into our curated bookshelves, savour our continental plates, and let time slow down.
+      </p>
+      <div class="grid grid-cols-3 gap-6 mb-10 pt-6 border-t border-soma-espresso/10">
+        @for (stat of [{n:'800+',l:'Book Titles'},{n:'50+',l:'Seating Spots'},{n:'4.8★',l:'Avg Rating'}]; track stat.n) {
+          <div class="text-center">
+            <p class="font-playfair text-3xl font-bold text-soma-wine">{{ stat.n }}</p>
+            <p class="font-raleway text-xs uppercase tracking-widest text-soma-espresso/50 mt-1">{{ stat.l }}</p>
+          </div>
+        }
+      </div>
+      <a routerLink="/reservation" class="soma-btn-wine">Plan Your Visit</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ④  THREE PILLARS ─────────────────────────────────────────── -->
+<section class="bg-soma-espresso py-24 relative overflow-hidden">
+  <!-- Decorative circles -->
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-soma-wine/10 blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-soma-gold/10 blur-3xl translate-y-1/2 -translate-x-1/4"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag justify-center !text-soma-gold">The Experience</p>
+      <h2 class="section-heading-light">Three Promises,<br><span class="text-soma-gold italic">One Place</span></h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-0.5">
+      @for (pillar of [
+        {
+          icon:'🍽',
+          title:'Plates',
+          sub:'Continental Cuisine',
+          desc:'Crafted with seasonal ingredients, our continental menu spans pasta, gratins, brunch classics and artisan desserts — food that tells a story with every bite.',
+          link:'/menu', cta:'View Menu'
+        },
+        {
+          icon:'📚',
+          title:'Pages',
+          sub:'Curated Library',
+          desc:'Over 800 handpicked titles spanning literary fiction, travel, philosophy, poetry and more. Browse freely — buy to keep, or swap with fellow readers.',
+          link:'/gallery', cta:'Explore Gallery'
+        },
+        {
+          icon:'🤝',
+          title:'People',
+          sub:'Community & Events',
+          desc:'We are more than a cafe. Open mic nights, author talks, book swaps, small private parties and intimate dates — Soma brings people together.',
+          link:'/reservation', cta:'Book an Event'
+        }
+      ]; track pillar.title) {
+        <div class="group bg-soma-espresso border border-soma-gold/10 p-10
+                    hover:bg-soma-wine/20 transition-all duration-500 reveal text-center">
+          <div class="text-5xl mb-6">{{ pillar.icon }}</div>
+          <h3 class="font-playfair text-4xl font-bold text-soma-cream mb-2 group-hover:text-soma-gold transition-colors">
+            {{ pillar.title }}
+          </h3>
+          <p class="font-cormorant text-soma-gold/80 italic text-lg tracking-wider mb-5">{{ pillar.sub }}</p>
+          <div class="w-10 h-0.5 bg-soma-gold/40 mx-auto mb-6 group-hover:w-20 transition-all duration-500"></div>
+          <p class="font-raleway text-soma-cream/60 text-sm leading-7 mb-8">{{ pillar.desc }}</p>
+          <a [routerLink]="pillar.link" class="soma-btn-outline text-xs py-2.5 px-6">{{ pillar.cta }}</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑤  MENU PREVIEW ─────────────────────────────────────────── -->
+<section class="py-24 bg-soma-cream-dark overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag justify-center">On the Table</p>
+      <h2 class="section-heading">Today's <span class="italic text-soma-wine">Favourites</span></h2>
+      <div class="divider-gold"></div>
+      <p class="font-raleway text-soma-espresso/60 mt-4 max-w-xl mx-auto text-sm leading-7">
+        Our continental kitchen blends European technique with locally sourced ingredients.
+        Each dish is composed for comfort, crafted for joy.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      @for (item of menuHighlights; track item.name) {
+        <div class="group overflow-hidden bg-white shadow-soma hover:shadow-soma-lg
+                    transition-all duration-500 hover:-translate-y-2 reveal">
+          <div class="relative h-52 overflow-hidden">
+            <img [src]="item.img" [alt]="item.name"
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <span class="absolute top-3 left-3 bg-soma-gold text-soma-espresso
+                         text-[10px] font-raleway font-bold tracking-widest uppercase px-3 py-1">
+              {{ item.tag }}
+            </span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-playfair text-xl font-semibold text-soma-espresso mb-1 group-hover:text-soma-wine transition-colors">
+              {{ item.name }}
+            </h4>
+            <p class="font-raleway text-xs text-soma-espresso/55 leading-5 mb-4">{{ item.desc }}</p>
+            <div class="flex items-center justify-between border-t border-soma-espresso/10 pt-3">
+              <span class="font-cormorant text-xl font-semibold text-soma-wine">{{ item.price }}</span>
+              <a routerLink="/menu"
+                 class="text-xs font-raleway tracking-widest uppercase text-soma-gold
+                        hover:text-soma-wine transition-colors">View Menu →</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="text-center mt-12">
+      <a routerLink="/menu" class="soma-btn-wine">Full Menu</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑥  PROMOTIONS & EVENTS ──────────────────────────────────── -->
+<section class="py-24 bg-soma-espresso relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5"
+       style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&q=20&auto=format');
+              background-size: cover; background-position: center;">
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag justify-center !text-soma-gold">Specials & Events</p>
+      <h2 class="section-heading-light">
+        Always Something<br>
+        <span class="text-soma-gold italic">Worth Coming For</span>
+      </h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+
+      <!-- Promotions column -->
+      <div>
+        <h3 class="font-cormorant text-2xl text-soma-gold/80 tracking-widest uppercase mb-8 reveal">
+          Current Promotions
+        </h3>
+        <div class="space-y-5">
+          @for (promo of promotions; track promo.title) {
+            <div class="flex gap-5 items-start p-6 border border-soma-gold/10
+                        hover:border-soma-gold/30 transition-all duration-300
+                        hover:bg-white/5 reveal">
+              <div class="flex-shrink-0 text-3xl">{{ promo.icon }}</div>
+              <div>
+                <span class="inline-block text-[10px] tracking-[0.2em] uppercase font-raleway font-bold
+                             text-soma-gold/70 bg-soma-gold/10 px-2 py-0.5 mb-2">
+                  {{ promo.badge }}
+                </span>
+                <h4 class="font-playfair text-xl text-soma-cream font-semibold mb-2">{{ promo.title }}</h4>
+                <p class="font-raleway text-sm text-soma-cream/60 leading-6">{{ promo.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Upcoming events column -->
+      <div>
+        <h3 class="font-cormorant text-2xl text-soma-gold/80 tracking-widest uppercase mb-8 reveal">
+          Upcoming Events
+        </h3>
+        <div class="space-y-5">
+          @for (event of events; track event.title) {
+            <div class="flex gap-5 items-start p-6 border border-soma-gold/10
+                        hover:border-soma-gold/30 transition-all duration-300
+                        hover:bg-white/5 reveal cursor-pointer group">
+              <!-- Date block -->
+              <div class="flex-shrink-0 w-16 text-center border border-soma-gold/30
+                          group-hover:bg-soma-gold group-hover:border-soma-gold transition-all duration-300">
+                <p class="font-playfair font-bold text-2xl text-soma-gold group-hover:text-soma-espresso
+                           pt-2 transition-colors">
+                  {{ event.date.day }}
+                </p>
+                <p class="font-raleway text-[10px] tracking-widest uppercase text-soma-gold/60
+                           group-hover:text-soma-espresso pb-2 transition-colors">
+                  {{ event.date.month }}
+                </p>
+              </div>
+              <div>
+                <h4 class="font-playfair text-xl text-soma-cream font-semibold mb-1
+                           group-hover:text-soma-gold transition-colors">{{ event.title }}</h4>
+                <p class="font-raleway text-sm text-soma-cream/60 leading-6 mb-2">{{ event.desc }}</p>
+                <p class="font-raleway text-xs text-soma-gold/60 tracking-widest uppercase">
+                  🕐 {{ event.time }}
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="mt-8">
+          <a routerLink="/reservation" class="soma-btn-outline">RSVP for an Event</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑦  GALLERY PREVIEW ──────────────────────────────────────── -->
+<section class="py-24 bg-soma-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag justify-center">Instagram Moments</p>
+      <h2 class="section-heading">Life at <span class="italic text-soma-wine">Soma</span></h2>
+      <div class="divider-gold"></div>
+      <p class="font-raleway text-soma-espresso/55 mt-3 text-sm tracking-wider">
+        &#64;somacafe.mangalore &nbsp;·&nbsp; Tag us in your moments
+      </p>
+    </div>
+
+    <!-- Masonry-style gallery -->
+    <div class="grid grid-cols-3 md:grid-cols-4 gap-2 reveal">
+      <div class="col-span-1 row-span-2">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500&q=80&auto=format&fit=crop"
+             alt="Soma ambience" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer">
+      </div>
+      <div class="col-span-1">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&q=80&auto=format&fit=crop"
+             alt="Books" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer aspect-square">
+      </div>
+      <div class="col-span-2 row-span-2">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80&auto=format&fit=crop"
+             alt="Soma cafe interior" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer">
+      </div>
+      <div class="col-span-1">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80&auto=format&fit=crop"
+             alt="Coffee" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer aspect-square">
+      </div>
+      <div class="col-span-2">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80&auto=format&fit=crop"
+             alt="Continental food" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer aspect-video">
+      </div>
+      <div class="col-span-1">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80&auto=format&fit=crop"
+             alt="Dessert" class="w-full h-full object-cover hover:opacity-90 transition-opacity cursor-pointer aspect-square">
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <a routerLink="/gallery" class="soma-btn-primary">View Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑧  TESTIMONIALS ─────────────────────────────────────────── -->
+<section class="py-24 bg-soma-wine relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-72 h-72 rounded-full bg-soma-wine-dark/50 -translate-x-1/2 -translate-y-1/2"></div>
+  <div class="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-soma-gold/10 translate-x-1/4 translate-y-1/4"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+    <p class="section-tag justify-center !text-soma-gold">What Guests Say</p>
+    <h2 class="font-playfair text-4xl md:text-5xl text-soma-cream mb-12 italic">
+      "Stories Shared Over Plates"
+    </h2>
+
+    <!-- Active testimonial -->
+    <div class="reveal">
+      <blockquote class="font-cormorant text-xl md:text-2xl text-soma-cream/90 leading-relaxed italic mb-8 max-w-2xl mx-auto">
+        "{{ currentTestimonial.quote }}"
+      </blockquote>
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-soma-gold flex items-center justify-center
+                    font-playfair font-bold text-soma-espresso">
+          {{ currentTestimonial.avatar }}
+        </div>
+        <p class="font-raleway font-semibold text-soma-cream text-sm tracking-wider">{{ currentTestimonial.name }}</p>
+        <p class="font-raleway text-xs text-soma-gold/70 tracking-widest uppercase">{{ currentTestimonial.role }}</p>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-3 mt-10">
+      @for (testimonial of testimonials; track $index) {
+        <button
+          (click)="setTestimonial($index)"
+          [class]="activeTestimonial() === $index
+            ? 'w-8 h-1 bg-soma-gold transition-all duration-300'
+            : 'w-2 h-1 bg-soma-cream/30 hover:bg-soma-cream/60 transition-all duration-300'"
+        ></button>
+      }
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑨  FIND US / MAP ─────────────────────────────────────────── -->
+<section class="py-24 bg-soma-cream-dark">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="section-tag justify-center">Visit Us</p>
+      <h2 class="section-heading">Find <span class="italic text-soma-wine">Soma</span></h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <!-- Map embed -->
+      <div class="shadow-soma-lg reveal overflow-hidden">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.5!2d74.8560!3d12.8698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba35a4c577f2573%3A0x3e18b6a59b4a5c5a!2sHampankatta%2C%20Mangaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+          width="100%"
+          height="420"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Soma Cafe location on map"
+          class="w-full"
+        ></iframe>
+      </div>
+
+      <!-- Info cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal" style="transition-delay:0.2s">
+        @for (info of [
+          {
+            icon:'📍',
+            title:'Address',
+            lines:['12, Lighthouse Hill Rd,','Hampankatta Circle,','Mangaluru – 575 001','Karnataka, India']
+          },
+          {
+            icon:'🕐',
+            title:'Hours',
+            lines:['Tuesday – Sunday','11:00 AM – 10:00 PM','Monday: Closed','Last order at 9:30 PM']
+          },
+          {
+            icon:'📞',
+            title:'Contact',
+            lines:['+91 98765 43210','hello@somacafe.in','For reservations & events','DM on Instagram']
+          },
+          {
+            icon:'🚗',
+            title:'Getting Here',
+            lines:['5 min from Hampankatta','2 min walk from KMC Bus Stop','Parking at Lighthouse Hill','Auto/Cab friendly']
+          }
+        ]; track info.title) {
+          <div class="p-6 bg-white shadow-soma hover:shadow-soma-lg transition-all duration-300">
+            <div class="text-2xl mb-3">{{ info.icon }}</div>
+            <h5 class="font-cormorant font-semibold text-lg text-soma-wine tracking-wider mb-3">{{ info.title }}</h5>
+            @for (line of info.lines; track line) {
+              <p class="font-raleway text-sm text-soma-espresso/65 leading-6">{{ line }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ⑩  RESERVATION CTA ──────────────────────────────────────── -->
+<section class="relative py-28 overflow-hidden">
+  <div class="absolute inset-0"
+       style="background-image: url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1920&q=85&auto=format&fit=crop');
+              background-size: cover; background-position: center; background-attachment: fixed;">
+  </div>
+  <div class="absolute inset-0 bg-soma-espresso/80"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center reveal">
+    <p class="font-cormorant italic text-soma-gold text-xl tracking-wider mb-4">
+      Reserve your moment
+    </p>
+    <h2 class="font-playfair text-5xl md:text-6xl text-soma-cream font-bold mb-6 leading-tight">
+      Your Table is<br><span class="text-soma-gold italic">Waiting</span>
+    </h2>
+    <div class="divider-gold"></div>
+    <p class="font-raleway text-soma-cream/70 text-sm leading-8 my-8 max-w-xl mx-auto">
+      Whether it's a quiet evening with a book, a romantic dinner, a small birthday celebration,
+      or a corporate lunch — we'll set the scene. Reserve in minutes.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a routerLink="/reservation" class="soma-btn-primary">Make a Reservation</a>
+      <a href="tel:+919876543210" class="soma-btn-outline">Call Us Instead</a>
+    </div>
+    <p class="font-raleway text-soma-cream/40 text-xs tracking-widest mt-6 uppercase">
+      Tuesday – Sunday · 11 AM – 10 PM · Mangaluru
+    </p>
+  </div>
+</section>
+
+<!-- Marquee animation (add to styles) -->
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>

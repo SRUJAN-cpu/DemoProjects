@@ -1,0 +1,127 @@
+<!-- ════════════════════════════════════════════════════════
+     MENU PAGE
+     ════════════════════════════════════════════════════════ -->
+
+<!-- Page Hero -->
+<section class="pt-36 pb-20 bg-soma-espresso relative overflow-hidden">
+  <div class="absolute inset-0 opacity-25"
+       style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=40&auto=format&fit=crop');
+              background-size: cover; background-position: center;">
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-soma-espresso/70 to-soma-espresso/95"></div>
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+    <p class="section-tag justify-center !text-soma-gold animate-fade-in">Continental Kitchen</p>
+    <h1 class="font-playfair text-6xl md:text-7xl text-soma-cream font-bold mb-4 animate-fade-in-up">
+      Our Menu
+    </h1>
+    <div class="divider-gold"></div>
+    <p class="font-raleway text-soma-cream/60 mt-6 text-sm leading-8 animate-fade-in max-w-lg mx-auto">
+      Crafted from seasonal produce and honest ingredients. Every plate is a chapter of its own.
+      Prices include taxes. Allergen info available on request.
+    </p>
+    <!-- Legend -->
+    <div class="flex items-center justify-center gap-8 mt-8 text-xs font-raleway text-soma-cream/50">
+      <span class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span> Vegetarian
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-soma-gold inline-block"></span> Chef's Pick
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-soma-wine inline-block"></span> New
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Category Nav -->
+<nav class="sticky top-20 z-40 bg-soma-cream-dark border-b border-soma-espresso/10 shadow-sm py-4">
+  <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-2">
+    @for (cat of categories; track cat.key) {
+      <button
+        (click)="setCategory(cat.key)"
+        [class]="activeCategory() === cat.key
+          ? 'bg-soma-wine text-soma-cream border-soma-wine'
+          : 'bg-transparent text-soma-espresso/65 border-soma-espresso/15 hover:border-soma-wine/50 hover:text-soma-wine'"
+        class="font-raleway text-xs tracking-widest uppercase px-5 py-2.5 border
+               transition-all duration-300"
+      >
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+</nav>
+
+<!-- Menu Sections -->
+<section class="bg-soma-cream py-16">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+
+    @for (section of filteredMenu; track section.key) {
+      <div class="mb-20 reveal">
+        <!-- Section header -->
+        <div class="flex items-center gap-4 mb-10 pb-4 border-b border-soma-espresso/10">
+          <span class="text-3xl">{{ section.icon }}</span>
+          <div>
+            <h2 class="font-playfair text-3xl font-bold text-soma-espresso">{{ section.category }}</h2>
+            <p class="font-cormorant italic text-soma-wine text-base mt-0.5">Available 11 AM – 9:30 PM</p>
+          </div>
+        </div>
+
+        <!-- Menu grid -->
+        <div class="grid md:grid-cols-2 gap-0 border-l border-t border-soma-espresso/8">
+          @for (item of section.items; track item.name) {
+            <div class="p-6 border-b border-r border-soma-espresso/8
+                        hover:bg-soma-cream-dark transition-colors duration-200 group">
+              <div class="flex justify-between items-start gap-4">
+                <div class="flex-1">
+                  <!-- Name row -->
+                  <div class="flex items-center gap-2 flex-wrap mb-1">
+                    <!-- Veg dot -->
+                    <span [class]="item.isVeg ? 'bg-green-500' : 'bg-red-500'"
+                          class="w-2 h-2 rounded-full flex-shrink-0 mt-0.5"
+                          [title]="item.isVeg ? 'Vegetarian' : 'Non-vegetarian'">
+                    </span>
+                    <h4 class="font-playfair font-semibold text-lg text-soma-espresso
+                               group-hover:text-soma-wine transition-colors">
+                      {{ item.name }}
+                    </h4>
+                    <!-- Tags -->
+                    @if (item.isNew) {
+                      <span class="bg-soma-wine text-soma-cream text-[9px] font-raleway tracking-widest
+                                   uppercase px-2 py-0.5">New</span>
+                    }
+                    @for (tag of item.tags; track tag) {
+                      <span [class]="tag.includes('Chef') ? 'bg-soma-gold/20 text-soma-brown' :
+                                     tag.includes('New') ? 'bg-soma-wine/20 text-soma-wine' :
+                                     'bg-soma-espresso/8 text-soma-espresso/60'"
+                            class="text-[9px] font-raleway tracking-widest uppercase px-2 py-0.5">
+                        {{ tag }}
+                      </span>
+                    }
+                  </div>
+                  <p class="font-raleway text-xs text-soma-espresso/55 leading-5">{{ item.desc }}</p>
+                </div>
+                <span class="font-cormorant text-xl font-semibold text-soma-wine flex-shrink-0">{{ item.price }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Allergen notice + CTA -->
+<section class="bg-soma-espresso py-16 text-center">
+  <div class="max-w-3xl mx-auto px-6">
+    <p class="font-cormorant italic text-soma-gold text-lg mb-3">A note from our kitchen</p>
+    <p class="font-raleway text-soma-cream/60 text-sm leading-8 mb-10 max-w-lg mx-auto">
+      We work with ingredients that may contain gluten, nuts, dairy and eggs. Please inform your
+      server of any allergies or dietary requirements before ordering. Our kitchen will do its best to accommodate you.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a routerLink="/reservation" class="soma-btn-primary">Reserve a Table</a>
+      <a href="tel:+919876543210" class="soma-btn-outline">Ask About Allergens</a>
+    </div>
+  </div>
+</section>

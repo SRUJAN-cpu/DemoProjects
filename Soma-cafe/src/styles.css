@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ───────────────────────────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply font-raleway text-soma-espresso bg-soma-cream antialiased;
+  }
+
+  h1, h2, h3 { @apply font-playfair; }
+  h4, h5, h6 { @apply font-cormorant; }
+
+  ::selection {
+    background-color: #C9A84C;
+    color: #1A0A05;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #F5EDD8; }
+  ::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #5C1A2E; }
+}
+
+/* ─── Reusable Components ──────────────────────────────────── */
+@layer components {
+
+  .soma-btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3.5
+           bg-soma-gold text-soma-espresso font-raleway font-semibold
+           text-sm tracking-widest uppercase
+           transition-all duration-300
+           hover:bg-soma-wine hover:text-soma-cream hover:shadow-gold
+           active:scale-95 rounded-none;
+  }
+
+  .soma-btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-3.5
+           border border-soma-gold text-soma-gold font-raleway font-semibold
+           text-sm tracking-widest uppercase
+           transition-all duration-300
+           hover:bg-soma-gold hover:text-soma-espresso
+           active:scale-95 rounded-none;
+  }
+
+  .soma-btn-wine {
+    @apply inline-flex items-center gap-2 px-8 py-3.5
+           bg-soma-wine text-soma-cream font-raleway font-semibold
+           text-sm tracking-widest uppercase
+           transition-all duration-300
+           hover:bg-soma-wine-dark hover:shadow-soma
+           active:scale-95 rounded-none;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-3 mb-4
+           text-soma-gold font-cormorant font-medium text-lg tracking-[0.25em] uppercase;
+  }
+
+  .section-tag::before,
+  .section-tag::after {
+    content: '';
+    @apply block w-8 h-px bg-soma-gold;
+  }
+
+  .section-heading {
+    @apply font-playfair text-4xl md:text-5xl lg:text-6xl
+           leading-tight text-soma-espresso;
+  }
+
+  .section-heading-light {
+    @apply font-playfair text-4xl md:text-5xl lg:text-6xl
+           leading-tight text-soma-cream;
+  }
+
+  .divider-gold {
+    @apply w-16 h-0.5 bg-soma-gold mx-auto my-6;
+  }
+
+  .card-soma {
+    @apply bg-white/80 backdrop-blur-sm shadow-soma
+           transition-all duration-300 hover:shadow-soma-lg hover:-translate-y-1;
+  }
+
+  /* Scroll-reveal animation class (toggled via JS/TS) */
+  .reveal {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+/* ─── Noise Texture Overlay ────────────────────────────────── */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.035;
+}
+
+/* ─── Hero Parallax Utility ───────────────────────────────── */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* ─── Gold shimmer text ───────────────────────────────────── */
+.gold-shimmer {
+  background: linear-gradient(90deg, #C9A84C 0%, #F0D080 40%, #C9A84C 60%, #E2C170 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Instagram grid aspect ratio ───────────────────────────── */
+.aspect-square { aspect-ratio: 1/1; }
+.aspect-portrait { aspect-ratio: 3/4; }
+
+/* ─── Page transition ─────────────────────────────────────── */
+.page-enter {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: 0% center; }
+  to   { background-position: 200% center; }
+}
+
+/* ─── Nav transition ──────────────────────────────────────── */
+.nav-scrolled {
+  background: rgba(26, 10, 5, 0.97) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

@@ -1,0 +1,327 @@
+<!-- ════════════════════════════════════════════════════
+     RESERVATION PAGE
+     ════════════════════════════════════════════════════ -->
+
+<!-- Page Hero -->
+<section class="pt-36 pb-20 bg-soma-wine relative overflow-hidden">
+  <div class="absolute inset-0 opacity-15"
+       style="background-image: url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1920&q=40&auto=format&fit=crop');
+              background-size: cover; background-position: center;">
+  </div>
+  <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-soma-wine-dark/60 blur-3xl translate-x-1/2 -translate-y-1/4"></div>
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+    <p class="section-tag justify-center !text-soma-gold animate-fade-in">Reserve a Table</p>
+    <h1 class="font-playfair text-6xl md:text-7xl text-soma-cream font-bold mb-4 animate-fade-in-up leading-tight">
+      Your Table<br>
+      <span class="italic text-soma-gold">Awaits</span>
+    </h1>
+    <div class="divider-gold"></div>
+    <p class="font-raleway text-soma-cream/65 mt-6 max-w-xl mx-auto text-sm leading-8 animate-fade-in">
+      Fill the form below and we'll confirm your reservation within the hour.
+      For parties above 15 or private events, please call or email us directly.
+    </p>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-20 bg-soma-cream-dark">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-3 gap-12 items-start">
+
+    <!-- ── Left: Info sidebar ── -->
+    <aside class="lg:col-span-1 space-y-6">
+
+      <!-- Quick info -->
+      <div class="bg-soma-espresso text-soma-cream p-8">
+        <h3 class="font-playfair text-2xl font-bold mb-6 text-soma-gold">Visit Details</h3>
+        <div class="space-y-5 text-sm">
+          @for (info of [
+            { icon:'🕐', label:'Hours', val:'Tue–Sun · 11 AM – 10 PM' },
+            { icon:'📞', label:'Phone', val:'+91 98765 43210' },
+            { icon:'✉️', label:'Email', val:'hello@somacafe.in' },
+            { icon:'📍', label:'Address', val:'12 Lighthouse Hill Rd, Hampankatta, Mangaluru' }
+          ]; track info.label) {
+            <div class="flex gap-4 items-start border-b border-white/10 pb-4">
+              <span class="text-xl flex-shrink-0">{{ info.icon }}</span>
+              <div>
+                <p class="font-raleway text-[10px] tracking-[0.2em] uppercase text-soma-gold/60 mb-0.5">{{ info.label }}</p>
+                <p class="font-raleway text-soma-cream/80">{{ info.val }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- What to expect -->
+      <div class="bg-white p-8 shadow-soma">
+        <h3 class="font-playfair text-xl font-semibold text-soma-wine mb-5">What to Expect</h3>
+        <ul class="space-y-3">
+          @for (item of [
+            'Confirmation within 1 hour',
+            'Complimentary water & bread',
+            'Curated book recommendations',
+            'Candlelit ambience evenings',
+            'Flexible seating arrangements',
+            'Special setups for occasions'
+          ]; track item) {
+            <li class="flex items-start gap-3 text-sm text-soma-espresso/70 font-raleway">
+              <span class="text-soma-gold mt-0.5 flex-shrink-0">✦</span>
+              {{ item }}
+            </li>
+          }
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- ── Right: Form ── -->
+    <div class="lg:col-span-2">
+
+      @if (!submitted()) {
+        <!-- Form card -->
+        <form (ngSubmit)="onSubmit()" #resForm="ngForm"
+              class="bg-white shadow-soma-lg p-8 md:p-12">
+
+          <h2 class="font-playfair text-3xl font-bold text-soma-espresso mb-2">
+            Make a Reservation
+          </h2>
+          <p class="font-raleway text-soma-espresso/50 text-sm mb-10">
+            All fields marked * are required.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- Name -->
+            <div class="md:col-span-2 md:grid md:grid-cols-2 md:gap-6">
+              <div class="form-group mb-6 md:mb-0">
+                <label class="form-label">Full Name *</label>
+                <input
+                  type="text"
+                  [(ngModel)]="form.name"
+                  name="name"
+                  required
+                  placeholder="Arjun Shenoy"
+                  class="form-input"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input
+                  type="email"
+                  [(ngModel)]="form.email"
+                  name="email"
+                  required
+                  placeholder="arjun@email.com"
+                  class="form-input"
+                />
+              </div>
+            </div>
+
+            <!-- Phone + Guests -->
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input
+                type="tel"
+                [(ngModel)]="form.phone"
+                name="phone"
+                required
+                placeholder="+91 98765 43210"
+                class="form-input"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Number of Guests *</label>
+              <select [(ngModel)]="form.guests" name="guests" required class="form-input">
+                @for (n of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]; track n) {
+                  <option [value]="n">{{ n }} {{ n === 1 ? 'Guest' : 'Guests' }}</option>
+                }
+                <option value="16+">16+ (Contact us)</option>
+              </select>
+            </div>
+
+            <!-- Date + Time -->
+            <div class="form-group">
+              <label class="form-label">Preferred Date *</label>
+              <input
+                type="date"
+                [(ngModel)]="form.date"
+                name="date"
+                required
+                [min]="minDate"
+                class="form-input"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Time *</label>
+              <select [(ngModel)]="form.time" name="time" required class="form-input">
+                <option value="" disabled>Select a time</option>
+                @for (slot of timeSlots; track slot) {
+                  <option [value]="slot">{{ slot }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Occasion -->
+            <div class="form-group md:col-span-2">
+              <label class="form-label">Occasion</label>
+              <select [(ngModel)]="form.occasion" name="occasion" class="form-input">
+                <option value="">Select occasion (optional)</option>
+                @for (occ of occasions; track occ) {
+                  <option [value]="occ">{{ occ }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Seating preference -->
+            <div class="md:col-span-2">
+              <label class="form-label mb-3 block">Seating Preference</label>
+              <div class="grid sm:grid-cols-2 gap-3">
+                @for (opt of seatingOptions; track opt.value) {
+                  <label
+                    [class]="form.seating === opt.value
+                      ? 'border-soma-wine bg-soma-wine/5 text-soma-wine'
+                      : 'border-soma-espresso/15 text-soma-espresso/70 hover:border-soma-wine/40'"
+                    class="flex items-start gap-3 p-4 border cursor-pointer transition-all duration-200"
+                  >
+                    <input
+                      type="radio"
+                      [(ngModel)]="form.seating"
+                      name="seating"
+                      [value]="opt.value"
+                      class="mt-0.5 accent-soma-wine flex-shrink-0"
+                    />
+                    <span class="font-raleway text-sm leading-5">{{ opt.label }}</span>
+                  </label>
+                }
+              </div>
+            </div>
+
+            <!-- Special requests -->
+            <div class="form-group md:col-span-2">
+              <label class="form-label">Special Requests / Notes</label>
+              <textarea
+                [(ngModel)]="form.requests"
+                name="requests"
+                rows="4"
+                placeholder="Dietary requirements, special decorations, book recommendations wanted…"
+                class="form-input resize-none"
+              ></textarea>
+            </div>
+
+          </div>
+
+          <!-- Note -->
+          <p class="text-xs font-raleway text-soma-espresso/40 mt-6 mb-8 leading-5">
+            By submitting this form you agree to our reservation policy. Tables are held for 15 minutes past
+            the reserved time. Please call us if you are running late.
+          </p>
+
+          <!-- Submit button -->
+          <button
+            type="submit"
+            [disabled]="!resForm.valid || loading()"
+            [class]="(!resForm.valid || loading())
+              ? 'soma-btn-wine opacity-50 cursor-not-allowed w-full justify-center'
+              : 'soma-btn-wine w-full justify-center'"
+          >
+            @if (loading()) {
+              <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Confirming Reservation…
+            } @else {
+              Confirm Reservation
+            }
+          </button>
+        </form>
+
+      } @else {
+        <!-- Success state -->
+        <div class="bg-white shadow-soma-lg p-12 text-center animate-fade-in-up">
+          <div class="w-20 h-20 bg-soma-gold/10 border-2 border-soma-gold flex items-center justify-center
+                      mx-auto mb-6 text-3xl">
+            ✓
+          </div>
+          <h2 class="font-playfair text-3xl font-bold text-soma-espresso mb-3">
+            Reservation Confirmed!
+          </h2>
+          <p class="font-cormorant italic text-soma-wine text-xl mb-6">Plates · Pages · People</p>
+          <p class="font-raleway text-soma-espresso/65 text-sm leading-8 max-w-md mx-auto mb-8">
+            Thank you, <strong class="text-soma-espresso">{{ form.name }}</strong>! We've received your reservation
+            for <strong>{{ form.guests }} guest(s)</strong> on <strong>{{ form.date }}</strong> at
+            <strong>{{ form.time }}</strong>. A confirmation has been sent to
+            <strong class="text-soma-wine">{{ form.email }}</strong>.
+          </p>
+          <p class="font-raleway text-xs text-soma-espresso/40 mb-10 tracking-wider">
+            Questions? Call us at +91 98765 43210 or email hello&#64;somacafe.in
+          </p>
+          <button (click)="resetForm()" class="soma-btn-wine">Make Another Reservation</button>
+        </div>
+      }
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-soma-cream">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <p class="section-tag justify-center">Questions</p>
+      <h2 class="section-heading">Common <span class="italic text-soma-wine">Queries</span></h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="space-y-3">
+      @for (faq of faqs; track $index) {
+        <div class="border border-soma-espresso/10 bg-white overflow-hidden">
+          <button
+            (click)="toggleFaq($index)"
+            class="w-full text-left px-6 py-5 flex justify-between items-center
+                   hover:bg-soma-cream-dark transition-colors duration-200"
+          >
+            <span class="font-raleway font-medium text-soma-espresso text-sm">{{ faq.q }}</span>
+            <span [class]="activeFaq() === $index ? 'rotate-45' : ''"
+                  class="text-soma-gold text-xl transition-transform duration-300 flex-shrink-0 ml-4">+</span>
+          </button>
+          @if (activeFaq() === $index) {
+            <div class="px-6 pb-5 font-raleway text-sm text-soma-espresso/65 leading-7 animate-fade-in
+                        border-t border-soma-espresso/5">
+              {{ faq.a }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Form field styles scoped here -->
+<style>
+  .form-label {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgb(26 10 5 / 0.55);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .form-input {
+    width: 100%;
+    border: 1px solid rgb(26 10 5 / 0.15);
+    padding: 0.75rem 1rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.875rem;
+    color: #1A0A05;
+    background: #FAFAF7;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus {
+    border-color: #5C1A2E;
+  }
+  .form-input::placeholder { color: rgb(26 10 5 / 0.3); }
+  .form-group { position: relative; }
+</style>
