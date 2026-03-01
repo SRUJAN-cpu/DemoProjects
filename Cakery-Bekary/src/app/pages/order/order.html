@@ -1,0 +1,111 @@
+<!-- Header -->
+<div class="bg-gradient-to-br from-pink-50 to-caramel/20 py-14">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <div class="text-5xl mb-4">🎀</div>
+    <h1 class="font-display text-5xl sm:text-6xl text-choco mb-3">Order Your Dream Cake!</h1>
+    <p class="text-choco/60 text-lg font-medium">Tell us your vision — we'll make it delicious! 🎂</p>
+  </div>
+</div>
+
+<section class="py-12 bg-cream">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div *ngIf="!submitted">
+      <!-- How it works -->
+      <div class="grid grid-cols-3 gap-4 mb-12">
+        <div *ngFor="let step of [
+          { n:'1', emoji:'📝', label:'Fill the form' },
+          { n:'2', emoji:'📞', label:'We call to confirm' },
+          { n:'3', emoji:'🎂', label:'Pick up or delivery!' }]"
+          class="bg-white rounded-3xl p-4 text-center shadow-soft">
+          <div class="w-8 h-8 bg-pink text-white rounded-full flex items-center justify-center font-bold text-sm mx-auto mb-2">{{ step.n }}</div>
+          <div class="text-3xl mb-1">{{ step.emoji }}</div>
+          <p class="text-xs font-bold text-choco">{{ step.label }}</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form (submit)="submit($event)" class="bg-white rounded-4xl p-8 shadow-warm space-y-5">
+        <h2 class="font-display text-2xl text-choco mb-2">🎂 Custom Cake Order</h2>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-choco mb-1.5">Your Name 😊</label>
+            <input type="text" [(ngModel)]="form.name" name="name" required placeholder="e.g. Priya Sharma"
+              class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-choco mb-1.5">Phone Number 📞</label>
+            <input type="tel" [(ngModel)]="form.phone" name="phone" required placeholder="e.g. 98765 43210"
+              class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-choco mb-1.5">Email Address 📧</label>
+          <input type="email" [(ngModel)]="form.email" name="email" placeholder="for order confirmation"
+            class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-choco mb-1.5">Delivery / Pick-up Date 📅</label>
+          <input type="date" [(ngModel)]="form.date" name="date" required
+            class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors" />
+          <p class="text-xs text-choco/50 mt-1 font-medium">⏰ Please order at least 48 hours in advance</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-choco mb-1.5">Occasion 🎉</label>
+            <select [(ngModel)]="form.cakeType" name="cakeType" required
+              class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors bg-white">
+              <option value="" disabled>Select occasion...</option>
+              <option *ngFor="let t of cakeTypes" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-choco mb-1.5">Number of Servings 🍽️</label>
+            <select [(ngModel)]="form.servings" name="servings" required
+              class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors bg-white">
+              <option value="" disabled>Select size...</option>
+              <option *ngFor="let s of servings" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-choco mb-1.5">Cake Flavour 😋</label>
+          <div class="flex flex-wrap gap-2">
+            <button *ngFor="let f of flavours" type="button"
+              (click)="form.flavour = f"
+              [class]="form.flavour === f
+                ? 'bg-pink text-white px-4 py-2 rounded-full text-sm font-bold shadow-cake'
+                : 'bg-cream border-2 border-cream-dark text-choco px-4 py-2 rounded-full text-sm font-bold hover:border-pink hover:text-pink transition-all'">
+              {{ f }}
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-choco mb-1.5">Special Requests / Message on Cake 💬</label>
+          <textarea [(ngModel)]="form.message" name="message" rows="3"
+            placeholder="e.g. 'Happy Birthday Arjun! 🎉' — or any design ideas, allergies, etc."
+            class="w-full border-2 border-cream-dark rounded-2xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-pink transition-colors resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-pink text-white font-bold py-4 rounded-2xl text-base hover:bg-pink-600 hover:scale-105 transition-all shadow-cake">
+          Submit My Order 🎂
+        </button>
+      </form>
+    </div>
+
+    <!-- Success -->
+    <div *ngIf="submitted" class="text-center py-16">
+      <div class="text-8xl mb-6 animate-bounce-slow">🎉</div>
+      <h2 class="font-display text-4xl text-choco mb-4">Order Received!</h2>
+      <p class="text-choco/60 font-medium text-lg max-w-sm mx-auto">We'll call you within 2 hours to confirm the details. Get ready for something amazing! 🎂💕</p>
+    </div>
+
+  </div>
+</section>

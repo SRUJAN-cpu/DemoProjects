@@ -1,0 +1,62 @@
+<!-- Hero -->
+<div class="bg-gradient-to-br from-pink-50 to-caramel/20 py-14 border-b-4 border-pink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="text-5xl mb-4">🎂🧁🍪</div>
+    <h1 class="font-display text-5xl sm:text-6xl text-choco mb-3">Our Full Menu</h1>
+    <p class="text-choco/60 text-lg font-medium max-w-lg mx-auto">Everything baked fresh every morning with love! 💕</p>
+  </div>
+</div>
+
+<section class="py-12 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Category filter -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10">
+      <button *ngFor="let cat of categories" (click)="activeCategory = cat.label"
+        [class]="cat.label === activeCategory
+          ? 'bg-pink text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-cake'
+          : 'bg-white text-choco px-5 py-2.5 rounded-full text-sm font-bold border-2 border-transparent hover:border-pink-200 hover:text-pink transition-all shadow-soft'">
+        {{ cat.emoji }} {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- Items grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div *ngFor="let item of filtered"
+        class="group bg-white rounded-4xl overflow-hidden shadow-soft hover:shadow-cake hover:-translate-y-1.5 transition-all duration-300">
+        <!-- Emoji area -->
+        <div class="{{ item.bg }} aspect-video flex items-center justify-center relative">
+          <span class="text-7xl group-hover:scale-110 transition-transform duration-300 drop-shadow-lg select-none">{{ item.emoji }}</span>
+          <span *ngIf="item.badge"
+            class="absolute top-3 left-3 bg-pink text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+            {{ item.badge }}
+          </span>
+          <span class="absolute top-3 right-3 {{ item.isVeg ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }} text-[10px] font-bold px-2 py-0.5 rounded border {{ item.isVeg ? 'border-green-300' : 'border-red-300' }}">
+            {{ item.isVeg ? '🟢 Veg' : '🔴 Non-Veg' }}
+          </span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-choco text-base mb-1">{{ item.name }}</h3>
+          <p class="text-choco/50 text-sm font-medium leading-relaxed mb-4">{{ item.desc }}</p>
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xl text-pink">₹{{ item.price }}</span>
+            <button class="bg-pink text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-pink-600 hover:scale-105 transition-all shadow-cake">
+              Add to Cart 🛒
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom order CTA -->
+    <div class="mt-14 bg-gradient-to-r from-pink to-pink-600 rounded-4xl p-8 sm:p-12 text-center text-white">
+      <div class="text-5xl mb-4">🎀</div>
+      <h2 class="font-display text-3xl sm:text-4xl mb-3">Want something Custom?</h2>
+      <p class="text-white/90 font-medium max-w-md mx-auto mb-6">We create fully custom cakes for any occasion — birthdays, weddings, anniversaries, or just because!</p>
+      <a routerLink="/order"
+        class="inline-flex items-center gap-2 bg-white text-choco font-bold px-8 py-4 rounded-full text-base hover:scale-105 transition-transform shadow-warm">
+        Order a Custom Cake 🎂
+      </a>
+    </div>
+  </div>
+</section>

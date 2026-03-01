@@ -1,0 +1,43 @@
+<!-- Header -->
+<div class="bg-gradient-to-br from-berry/10 to-pink-50 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="text-5xl mb-4">📸</div>
+    <h1 class="font-display text-5xl sm:text-6xl text-choco mb-3">Our Baked Gallery</h1>
+    <p class="text-choco/60 text-lg font-medium">A feast for the eyes before the feast for the taste buds! 😍</p>
+  </div>
+</div>
+
+<section class="py-12 bg-cream">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Masonry-style grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" style="grid-auto-rows: 180px;">
+      <div *ngFor="let photo of photos"
+        class="group {{ photo.bg }} {{ photo.size }} rounded-4xl overflow-hidden relative cursor-pointer hover:shadow-cake transition-shadow duration-300">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <span class="text-5xl sm:text-7xl group-hover:scale-125 transition-transform duration-300 drop-shadow-lg select-none">
+            {{ photo.emoji }}
+          </span>
+        </div>
+        <!-- Hover overlay -->
+        <div class="absolute inset-0 bg-choco/0 group-hover:bg-choco/40 transition-colors rounded-4xl flex items-center justify-center">
+          <p class="text-white font-bold text-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all">
+            {{ photo.label }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram CTA -->
+    <div class="mt-14 text-center">
+      <div class="inline-flex flex-col items-center gap-3 bg-gradient-to-r from-pink to-berry text-white rounded-4xl px-10 py-8">
+        <span class="text-4xl">📸</span>
+        <h3 class="font-display text-2xl">Tag us on Instagram!</h3>
+        <p class="font-medium text-white/80 text-sm">Share your Cakery Bekary moment using <span class="font-bold">#CakeryBekary</span></p>
+        <a href="#" class="bg-white text-pink font-bold px-6 py-2.5 rounded-full text-sm hover:scale-105 transition-transform">
+          Follow @CakeryBekary 📸
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

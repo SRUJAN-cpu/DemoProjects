@@ -1,0 +1,46 @@
+<section class="py-20 bg-gradient-to-br from-pink-50 via-cream to-caramel/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14">
+      <div class="inline-flex items-center gap-2 bg-white text-pink px-4 py-2 rounded-full text-sm font-bold mb-4 shadow-soft">
+        💬 Real Stories
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl text-choco mb-4">
+        Kids, Elders &amp; Everyone <span class="text-pink">Loves Us!</span>
+      </h2>
+      <p class="text-choco/60 text-lg font-medium">From tiny tots to grandparents — smiles guaranteed 😄</p>
+    </div>
+
+    <!-- Reviews grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let r of reviews"
+        class="bg-white rounded-4xl p-6 shadow-soft hover:shadow-cake hover:-translate-y-1 transition-all duration-300">
+
+        <!-- Stars -->
+        <div class="flex gap-0.5 mb-3">
+          <span *ngFor="let s of [1,2,3,4,5]" class="text-lemon text-lg">★</span>
+        </div>
+
+        <!-- Quote -->
+        <p class="text-choco/70 text-sm font-medium leading-relaxed mb-5 italic">
+          "{{ r.text }}"
+        </p>
+
+        <!-- Reviewer -->
+        <div class="flex items-center gap-3 pt-4 border-t-2 border-dashed border-pink-100">
+          <div class="w-12 h-12 bg-cream rounded-2xl flex items-center justify-center text-2xl">
+            {{ r.initials }}
+          </div>
+          <div>
+            <p class="font-bold text-choco text-sm">{{ r.name }}</p>
+            <p class="text-xs text-choco/50 font-medium">{{ r.product }}</p>
+          </div>
+          <span class="ml-auto text-[10px] font-bold px-2 py-1 rounded-full {{ ageColors[r.age] || 'bg-gray-100 text-gray-600' }}">
+            {{ r.age }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

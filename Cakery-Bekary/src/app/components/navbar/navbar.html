@@ -1,0 +1,70 @@
+<!-- Top ribbon -->
+<div class="bg-pink text-white text-center py-2 text-xs font-bold tracking-wide">
+  🎉 FREE delivery on orders over ₹699 &nbsp;|&nbsp; Use code <span class="underline">SWEETDEAL</span> for 15% off your first order!
+</div>
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b-4 border-pink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-18 py-3">
+
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 bg-gradient-to-br from-pink to-caramel rounded-2xl flex items-center justify-center text-xl shadow-cake group-hover:scale-110 transition-transform">
+          🎂
+        </div>
+        <div>
+          <span class="font-display text-xl text-choco leading-none block">Cakery</span>
+          <span class="font-display text-xl text-pink leading-none block -mt-1">Bekary</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <a *ngFor="let link of navLinks"
+          [routerLink]="link.link"
+          routerLinkActive="bg-pink-50 text-pink font-bold"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="px-4 py-2 rounded-full text-sm font-semibold text-choco hover:bg-pink-50 hover:text-pink transition-all">
+          {{ link.label }}
+        </a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <!-- Cart -->
+        <button class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-pink-50 transition-colors">
+          <span class="text-xl">🛒</span>
+          <span class="absolute -top-0.5 -right-0.5 bg-pink text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">{{ cartCount }}</span>
+        </button>
+
+        <!-- Order CTA -->
+        <a routerLink="/order"
+          class="hidden sm:flex items-center gap-2 bg-pink text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-cake hover:bg-pink-600 hover:scale-105 transition-all">
+          Order Now 🎀
+        </a>
+
+        <!-- Mobile toggle -->
+        <button (click)="menuOpen = !menuOpen" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-pink-50">
+          <span class="text-xl">{{ menuOpen ? '✕' : '☰' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div *ngIf="menuOpen" class="md:hidden bg-cream border-t border-pink-100 px-4 py-4">
+    <div class="space-y-1">
+      <a *ngFor="let link of navLinks"
+        [routerLink]="link.link"
+        routerLinkActive="bg-pink-100 text-pink"
+        (click)="menuOpen = false"
+        class="flex items-center gap-2 px-4 py-3 rounded-2xl text-sm font-semibold text-choco hover:bg-pink-50 transition-colors">
+        {{ link.label }}
+      </a>
+      <a routerLink="/order" (click)="menuOpen = false"
+        class="flex justify-center mt-3 bg-pink text-white px-5 py-3 rounded-full font-bold text-sm shadow-cake">
+        Order Now 🎀
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,59 @@
+<footer class="bg-choco-dark text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-8">
+
+      <!-- Brand -->
+      <div class="col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-pink to-caramel rounded-2xl flex items-center justify-center text-xl">🎂</div>
+          <div>
+            <span class="font-display text-xl text-white block leading-none">Cakery</span>
+            <span class="font-display text-xl text-caramel block leading-none -mt-1">Bekary</span>
+          </div>
+        </div>
+        <p class="text-white/80 text-sm font-medium leading-relaxed max-w-xs mb-6">
+          Baked with love since 2008. From birthday cakes to everyday treats — making every occasion sweeter, one slice at a time! 🎉
+        </p>
+        <div class="flex gap-3">
+          <a *ngFor="let s of socials" [href]="s.url"
+            class="w-10 h-10 bg-white/10 hover:bg-pink rounded-2xl flex items-center justify-center text-lg transition-colors"
+            [attr.aria-label]="s.label">
+            {{ s.icon }}
+          </a>
+        </div>
+        <!-- Hours -->
+        <div class="mt-6 bg-white/5 rounded-2xl p-4 text-sm">
+          <p class="font-bold text-caramel mb-2">🕐 Bakery Hours</p>
+          <p class="text-white/80">Mon–Sat: 7am – 9pm</p>
+          <p class="text-white/80">Sun: 8am – 6pm</p>
+        </div>
+      </div>
+
+      <!-- Link columns -->
+      <div *ngFor="let col of links">
+        <h4 class="font-bold text-caramel text-sm uppercase tracking-wider mb-4">{{ col.title }}</h4>
+        <ul class="space-y-2.5">
+          <li *ngFor="let item of col.items">
+            <a [routerLink]="item.url"
+              class="text-white/75 hover:text-white text-sm font-medium transition-colors flex items-center gap-1.5">
+              {{ item.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-white/60 text-xs font-medium">© 2024 Cakery Bekary. Made with 💕 and lots of butter.</p>
+      <div class="flex items-center gap-4">
+        <span class="text-white/60 text-xs">We accept:</span>
+        <span *ngFor="let pm of ['💳 UPI','🏦 NetBanking','💵 Cash','🎁 Gift Cards']"
+          class="text-white/70 text-xs font-medium border border-white/20 px-2 py-0.5 rounded-full">{{ pm }}</span>
+      </div>
+    </div>
+  </div>
+</footer>

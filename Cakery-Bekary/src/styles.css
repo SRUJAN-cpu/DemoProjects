@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', ui-rounded, sans-serif;
+  background-color: #FFF8F0;
+  color: #3B1F0B;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .font-display { font-family: 'Pacifico', cursive; }
+  .font-body    { font-family: 'Nunito', ui-rounded, sans-serif; }
+}

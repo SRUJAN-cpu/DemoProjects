@@ -1,0 +1,12 @@
+<div class="bg-pink py-4 overflow-hidden">
+  <div class="marquee-track flex gap-10 whitespace-nowrap">
+    <ng-container *ngFor="let _ of [1,2,3]">
+      <span *ngFor="let item of items"
+        class="inline-flex items-center gap-2 text-white font-bold text-sm uppercase tracking-wider shrink-0">
+        <span>{{ item.emoji }}</span>
+        <span>{{ item.label }}</span>
+        <span class="text-pink-200 mx-1">✦</span>
+      </span>
+    </ng-container>
+  </div>
+</div>
