@@ -1,0 +1,88 @@
+<!-- ══════════════════════════════════════════════════════
+     SOMA NAVBAR — fixed, transparent → solid on scroll
+     ══════════════════════════════════════════════════════ -->
+<header
+  [class]="scrolled()
+    ? 'fixed top-0 inset-x-0 z-50 bg-soma-espresso/97 backdrop-blur-md shadow-[0_2px_30px_rgba(0,0,0,0.5)] transition-all duration-500'
+    : 'fixed top-0 inset-x-0 z-50 bg-transparent transition-all duration-500'"
+>
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-20">
+
+    <!-- ── Logo ── -->
+    <a routerLink="/" (click)="closeMenu()"
+       class="flex flex-col items-start leading-none group">
+      <span class="font-playfair text-2xl font-bold tracking-[0.15em] text-soma-cream
+                   group-hover:text-soma-gold transition-colors duration-300">
+        SOMA
+      </span>
+      <span class="font-cormorant text-[10px] tracking-[0.35em] text-soma-gold/80 uppercase mt-0.5">
+        Plates · Pages · People
+      </span>
+    </a>
+
+    <!-- ── Desktop nav ── -->
+    <nav class="hidden md:flex items-center gap-10">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="text-soma-gold border-b border-soma-gold"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          (click)="closeMenu()"
+          class="font-raleway text-xs tracking-[0.2em] uppercase text-soma-cream/80
+                 hover:text-soma-gold border-b border-transparent pb-0.5
+                 transition-all duration-300"
+        >
+          {{ link.label }}
+        </a>
+      }
+      <a routerLink="/reservation" (click)="closeMenu()"
+         class="soma-btn-primary text-xs py-2.5 px-6">
+        Book a Table
+      </a>
+    </nav>
+
+    <!-- ── Mobile hamburger ── -->
+    <button
+      (click)="toggleMenu()"
+      class="md:hidden flex flex-col gap-1.5 p-2 cursor-pointer"
+      aria-label="Toggle menu"
+    >
+      <span [class]="menuOpen()
+              ? 'block w-6 h-0.5 bg-soma-gold transition-all duration-300 rotate-45 translate-y-2'
+              : 'block w-6 h-0.5 bg-soma-cream transition-all duration-300'">
+      </span>
+      <span [class]="menuOpen()
+              ? 'block w-6 h-0.5 bg-soma-gold opacity-0 transition-all duration-300'
+              : 'block w-6 h-0.5 bg-soma-cream transition-all duration-300'">
+      </span>
+      <span [class]="menuOpen()
+              ? 'block w-6 h-0.5 bg-soma-gold transition-all duration-300 -rotate-45 -translate-y-2'
+              : 'block w-6 h-0.5 bg-soma-cream transition-all duration-300'">
+      </span>
+    </button>
+  </div>
+
+  <!-- ── Mobile menu panel ── -->
+  @if (menuOpen()) {
+    <div class="md:hidden bg-soma-espresso/98 backdrop-blur-xl border-t border-soma-gold/20
+                animate-fade-in px-6 py-8 flex flex-col gap-6">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="text-soma-gold"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          (click)="closeMenu()"
+          class="font-raleway text-sm tracking-[0.25em] uppercase text-soma-cream/80
+                 hover:text-soma-gold transition-colors duration-300 py-2
+                 border-b border-white/5"
+        >
+          {{ link.label }}
+        </a>
+      }
+      <a routerLink="/reservation" (click)="closeMenu()"
+         class="soma-btn-primary justify-center mt-4">
+        Book a Table
+      </a>
+    </div>
+  }
+</header>
