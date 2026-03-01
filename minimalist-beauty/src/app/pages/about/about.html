@@ -1,0 +1,92 @@
+<!-- Hero -->
+<div class="bg-black text-white py-24">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <p class="text-xs uppercase tracking-[0.25em] text-white/50 font-medium mb-4">Our Story</p>
+    <h1 class="text-5xl lg:text-7xl font-light leading-tight tracking-tight max-w-3xl">
+      Skincare shouldn't<br/><span class="font-semibold">require a PhD</span><br/>to understand.
+    </h1>
+    <p class="mt-8 text-base text-white/60 leading-relaxed max-w-lg">
+      We started Minimalist because we were frustrated by a beauty industry that mystified ingredients,
+      inflated prices, and buried effective actives under marketing fluff.
+    </p>
+  </div>
+</div>
+
+<!-- Mission -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-gray-400 font-medium mb-4">Our Mission</p>
+        <h2 class="text-3xl lg:text-4xl font-light tracking-tight mb-6">
+          Honest beauty for<br/><span class="font-semibold">every skin type.</span>
+        </h2>
+        <p class="text-sm text-gray-500 leading-relaxed mb-4">
+          We believe the best skincare routine is one backed by science, not celebrity endorsements.
+          Every product we formulate goes through rigorous testing before it reaches you.
+        </p>
+        <p class="text-sm text-gray-500 leading-relaxed">
+          Our formulations are developed by dermatologists and cosmetic chemists who care about
+          what actually works — at a price that won't make you choose between rent and a serum.
+        </p>
+      </div>
+      <div class="bg-[#f7f5f2] p-12 flex items-center justify-center min-h-[320px]">
+        <div class="text-center">
+          <div class="text-6xl font-light text-black mb-2">2018</div>
+          <div class="text-xs uppercase tracking-widest text-gray-400">Founded</div>
+          <div class="mt-8 grid grid-cols-2 gap-6 text-center">
+            <div><div class="text-2xl font-light text-black">1M+</div><div class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Customers</div></div>
+            <div><div class="text-2xl font-light text-black">50+</div><div class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">Products</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="py-20 bg-[#f7f5f2]">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <div class="text-center mb-14">
+      <p class="text-xs uppercase tracking-[0.25em] text-gray-400 font-medium mb-3">What We Stand For</p>
+      <h2 class="text-3xl font-light tracking-tight">Our <span class="font-semibold">Core Values</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let v of values; let i = index" class="bg-white p-8">
+        <div class="text-2xl font-light text-gray-200 mb-4">0{{ i + 1 }}</div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-black mb-3">{{ v.title }}</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">{{ v.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <div class="text-center mb-14">
+      <p class="text-xs uppercase tracking-[0.25em] text-gray-400 font-medium mb-3">The People</p>
+      <h2 class="text-3xl font-light tracking-tight">Meet the <span class="font-semibold">Team</span></h2>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let member of team" class="text-center">
+        <div class="w-24 h-24 bg-[#f7f5f2] rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-lg font-semibold text-gray-400">{{ member.initials }}</span>
+        </div>
+        <h3 class="text-sm font-semibold text-black">{{ member.name }}</h3>
+        <p class="text-xs text-gray-400 mt-1">{{ member.role }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-black text-white text-center">
+  <div class="max-w-xl mx-auto px-6">
+    <h2 class="text-2xl font-light tracking-tight mb-4">Ready to start your<br/><span class="font-semibold">honest routine?</span></h2>
+    <a routerLink="/products"
+      class="inline-block mt-4 bg-white text-black px-10 py-4 text-xs uppercase tracking-widest font-semibold hover:bg-gray-100 transition-colors">
+      Shop All Products
+    </a>
+  </div>
+</section>

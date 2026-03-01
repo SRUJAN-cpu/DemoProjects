@@ -1,0 +1,57 @@
+<!-- Header -->
+<div class="bg-black text-white py-16">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <p class="text-xs uppercase tracking-[0.25em] text-white/50 font-medium mb-3">Social Proof</p>
+    <h1 class="text-4xl lg:text-5xl font-light tracking-tight">What Our<br/><span class="font-semibold">Customers Say</span></h1>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="bg-[#f7f5f2] border-b border-gray-100">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10 py-10">
+    <div class="grid grid-cols-3 gap-8 text-center">
+      <div *ngFor="let stat of stats">
+        <div class="text-4xl font-light text-black">{{ stat.value }}</div>
+        <div class="mt-1 text-xs uppercase tracking-wider text-gray-500 font-medium">{{ stat.label }}</div>
+        <div class="text-[11px] text-gray-400 mt-0.5">{{ stat.sub }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reviews grid -->
+<section class="py-14 bg-white">
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let r of reviews" class="border border-gray-100 p-6 space-y-4">
+
+        <!-- Stars -->
+        <div class="flex gap-0.5">
+          <span *ngFor="let s of [1,2,3,4,5]"
+            [class]="s <= r.rating ? 'text-black text-sm' : 'text-gray-200 text-sm'">★</span>
+        </div>
+
+        <!-- Review text -->
+        <p class="text-sm text-gray-600 leading-relaxed">"{{ r.text }}"</p>
+
+        <!-- Meta -->
+        <div class="flex items-center justify-between pt-2 border-t border-gray-50">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center text-xs font-bold text-gray-500">
+              {{ r.initials }}
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-black">{{ r.name }}</p>
+              <p class="text-[10px] text-gray-400">{{ r.product }}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] text-gray-400">{{ r.date }}</p>
+            <p *ngIf="r.verified" class="text-[9px] text-green-600 font-medium uppercase tracking-wide">✓ Verified</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

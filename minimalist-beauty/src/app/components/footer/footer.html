@@ -1,0 +1,70 @@
+<footer class="bg-[#1b1a1a] text-white">
+  <!-- Main footer grid -->
+  <div class="max-w-[1360px] mx-auto px-6 lg:px-10 py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+
+      <!-- Brand column -->
+      <div class="col-span-2 lg:col-span-1">
+        <span class="text-lg font-semibold tracking-[0.3em] uppercase text-white">Minimalist</span>
+        <p class="mt-4 text-sm text-white/50 leading-relaxed max-w-xs">
+          Honest, science-backed skincare. We believe effective beauty shouldn't cost a fortune.
+        </p>
+        <!-- Social links -->
+        <div class="flex items-center gap-4 mt-6">
+          <a *ngFor="let social of socials" [href]="social.url"
+            class="w-8 h-8 border border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white transition-colors">
+            <span class="text-sm">{{ social.icon }}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav columns -->
+      <div *ngFor="let col of footerCols" class="space-y-4">
+        <h4 class="text-xs uppercase tracking-[0.25em] font-semibold text-white">{{ col.title }}</h4>
+        <ul class="space-y-3">
+          <li *ngFor="let link of col.links">
+            <a [routerLink]="link.url"
+              class="text-sm text-white/50 hover:text-white transition-colors">{{ link.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Certifications bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-10 py-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <span *ngFor="let badge of certBadges"
+            class="text-[10px] uppercase tracking-widest text-white/40 font-medium flex items-center gap-2">
+            <span class="text-white/60">◆</span>
+            {{ badge }}
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-[10px] text-white/40 uppercase tracking-wider">We Accept:</span>
+          <span *ngFor="let card of paymentMethods"
+            class="text-[10px] text-white/40 border border-white/20 px-2 py-0.5">{{ card }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/10">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-10 py-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="text-[11px] text-white/30">
+          © 2024 Minimalist. All rights reserved.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="/privacy" class="text-[11px] text-white/30 hover:text-white/60 transition-colors">Privacy Policy</a>
+          <a href="/terms" class="text-[11px] text-white/30 hover:text-white/60 transition-colors">Terms of Service</a>
+          <a href="/sitemap" class="text-[11px] text-white/30 hover:text-white/60 transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
