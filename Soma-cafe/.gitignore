@@ -34,3 +34,4 @@ coverage/
 # Misc
 *.tgz
 *.map
+\n/server/node_modules\n/server/.env

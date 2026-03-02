@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
+import { HttpClient } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
 interface ReservationForm {
   name: string;
   email: string;
@@ -17,13 +19,15 @@ interface ReservationForm {
 @Component({
   selector: 'app-reservation',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule,HttpClientModule],
   templateUrl: './reservation.component.html',
+  
 })
 export class ReservationComponent {
   submitted = signal(false);
   loading   = signal(false);
   minDate   = new Date().toISOString().split('T')[0];
+  private http = inject(HttpClient);
 
   form: ReservationForm = {
     name: '',
@@ -78,16 +82,63 @@ export class ReservationComponent {
     this.activeFaq.update((i) => (i === index ? null : index));
   }
 
-  onSubmit() {
-    this.loading.set(true);
-    // Simulate API call
-    setTimeout(() => {
-      this.loading.set(false);
-      this.submitted.set(true);
-    }, 1500);
-  }
+  // onSubmit() {
+  //   this.loading.set(true);
+  //   const payload = { ...this.form };
 
-  resetForm() {
+  //   this.http.post<{ ok?: boolean; id?: string }>('http://localhost:3001/api/reservations', payload)
+  //     .subscribe({
+  //       next: (res) => {
+  //         this.loading.set(false);
+  //         this.submitted.set(true);
+  //         // optionally show a message with res.id
+  //       },
+  //       error: (err) => {
+  //         this.loading.set(false);
+  //         console.error('Reservation API error', err);
+  //         // show UI error to user
+  //         alert('Failed to create reservation. Please try again later.');
+  //       }
+  //     });
+  // }
+    async onSubmit() {
+    // client-side validation first
+    if (!this.form.name || !this.form.phone || !this.form.date || !this.form.time) {
+      alert('Please fill required fields');
+      return;
+    }
+
+    this.loading.set(true);
+
+    // build payload you want Zapier to receive
+    const payload = {
+  name: this.form.name,
+  phone: this.form.phone,
+  date: this.form.date,
+  time: this.form.time,
+  guests: this.form.guests || '1',
+  occasion: this.form.occasion,      // Add this
+  seating: this.form.seating,         // Add this
+  email: this.form.email,             // Add this
+  requests: this.form.requests || '', // Change from 'notes' to 'requests'
+  clientTs: new Date().toISOString()
+};
+
+    try {
+        // send to backend which will persist and call Zapier/Twilio server-side
+        await this.http.post<{ ok?: boolean; id?: string }>('/api/reservations', payload).toPromise();
+
+        // mark submitted on success
+        this.submitted.set(true);
+        this.resetForm();
+    } catch (err) {
+  console.error('Reservation submit failed', err);
+  alert('Failed to send reservation. Please try again later.');
+    } finally {
+      this.loading.set(false);
+    }
+  }
+   resetForm() {
     this.submitted.set(false);
     this.form = {
       name: '', email: '', phone: '', date: '', time: '',
@@ -95,3 +146,6 @@ export class ReservationComponent {
     };
   }
 }
+
+ 
+
