@@ -34,4 +34,14 @@ coverage/
 # Misc
 *.tgz
 *.map
-\n/server/node_modules\n/server/.env
+
+# Tunneling / Sharing tools
+.ngrok*
+.ngrok/
+ngrok.yml
+.expose/
+.localtunnel/
+.dev-tunnel/
+
+/server/node_modules
+/server/.env

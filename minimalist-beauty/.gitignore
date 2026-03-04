@@ -38,6 +38,17 @@ testem.log
 /typings
 __screenshots__/
 
+# Tunneling / Sharing tools
+.ngrok*
+.ngrok/
+ngrok.yml
+.expose/
+.localtunnel/
+.dev-tunnel/
+
+# System files
+.DS_Store
+Thumbs.db
 # System files
 .DS_Store
 Thumbs.db

@@ -38,6 +38,27 @@ testem.log
 /typings
 __screenshots__/
 
+# Tunneling / Sharing tools
+.ngrok*
+.ngrok/
+ngrok.yml
+.expose/
+.localtunnel/
+.dev-tunnel/
+
+# System files
+.DS_Store
+Thumbs.db
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
 # System files
 .DS_Store
 Thumbs.db
